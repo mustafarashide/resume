@@ -1,373 +1,204 @@
-\documentclass[10pt, letterpaper]{article}
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
 
-% Packages:
-\usepackage[
-ignoreheadfoot, % set margins without considering header and footer
-top=2 cm, % seperation between body and page edge from the top
-bottom=2 cm, % seperation between body and page edge from the bottom
-left=2 cm, % seperation between body and page edge from the left
-right=2 cm, % seperation between body and page edge from the right
-footskip=1.0 cm, % seperation between body and footer
-% showframe % for debugging 
-]{geometry} % for adjusting page geometry
-\usepackage{titlesec} % for customizing section titles
-\usepackage{tabularx} % for making tables with fixed width columns
-\usepackage{array} % tabularx requires this
-\usepackage[dvipsnames]{xcolor} % for coloring text
-\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
-\usepackage{enumitem} % for customizing lists
-\usepackage{fontawesome5} % for using icons
-\usepackage{amsmath} % for math
-\usepackage[
-pdftitle={Mustafa Rashid's CV},
-pdfauthor={Mustafa Rashid},
-pdfcreator={LaTeX with RenderCV},
-colorlinks=true,
-urlcolor=primaryColor
-]{hyperref} % for links, metadata and bookmarks
-\usepackage[pscoord]{eso-pic} % for floating text on the page
-\usepackage{calc} % for calculating lengths
-\usepackage{bookmark} % for bookmarks
-\usepackage{lastpage} % for getting the total number of pages
-\usepackage{changepage} % for one column entries (adjustwidth environment)
-\usepackage{paracol} % for two and three column entries
-\usepackage{ifthen} % for conditional statements
-\usepackage{needspace} % for avoiding page brake right after the section title
-\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+\documentclass[letterpaper,11pt]{article}
 
-% Ensure that generate pdf is machine readable/ATS parsable:
-\ifPDFTeX
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
 \input{glyphtounicode}
-\pdfgentounicode=1
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\fi
 
-\usepackage{charter}
 
-% Some settings:
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
 \raggedright
-\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
-\pagestyle{empty} % no header or footer
-\setcounter{secnumdepth}{0} % no section numbering
-\setlength{\parindent}{0pt} % no indentation
-\setlength{\topskip}{0pt} % no top skip
-\setlength{\columnsep}{0.15cm} % set column seperation
-\pagenumbering{gobble} % no page numbering
+\setlength{\tabcolsep}{0in}
 
-\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
-\titlespacing{\section}{
-	% left space:
-	-1pt
-}{
-	% top space:
-	0.3 cm
-}{
-	% bottom space:
-	0.2 cm
-} % section title spacing
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
 
-\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
-\newenvironment{highlights}{
-	\begin{itemize}[
-		topsep=0.10 cm,
-		parsep=0.10 cm,
-		partopsep=0pt,
-		itemsep=0pt,
-		leftmargin=0 cm + 10pt
-		]
-	}{
-	\end{itemize}
-} % new environment for highlights
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
 
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
 
-\newenvironment{highlightsforbulletentries}{
-	\begin{itemize}[
-		topsep=0.10 cm,
-		parsep=0.10 cm,
-		partopsep=0pt,
-		itemsep=0pt,
-		leftmargin=10pt
-		]
-	}{
-	\end{itemize}
-} % new environment for highlights for bullet entries
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
 
-\newenvironment{onecolentry}{
-	\begin{adjustwidth}{
-			0 cm + 0.00001 cm
-		}{
-			0 cm + 0.00001 cm
-		}
-	}{
-	\end{adjustwidth}
-} % new environment for one column entries
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
 
-\newenvironment{twocolentry}[2][]{
-	\onecolentry
-	\def\secondColumn{#2}
-	\setcolumnwidth{\fill, 4.5 cm}
-	\begin{paracol}{2}
-	}{
-		\switchcolumn \raggedleft \secondColumn
-	\end{paracol}
-	\endonecolentry
-} % new environment for two column entries
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
 
-\newenvironment{threecolentry}[3][]{
-	\onecolentry
-	\def\thirdColumn{#3}
-	\setcolumnwidth{, \fill, 4.5 cm}
-	\begin{paracol}{3}
-		{\raggedright #2} \switchcolumn
-	}{
-		\switchcolumn \raggedleft \thirdColumn
-	\end{paracol}
-	\endonecolentry
-} % new environment for three column entries
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newenvironment{header}{
-	\setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
-}{
-	\par\kern\topsep
-} % new environment for the header
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
-\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
-	\AddToShipoutPictureFG*{% Add <stuff> to current page foreground
-		\put(
-		\LenToUnit{\paperwidth-2 cm-0 cm+0.05cm},
-		\LenToUnit{\paperheight-1.0 cm}
-		){\vtop{{\null}\makebox[0pt][c]{
-					\small\color{gray}\textit{Last updated in September 2024}\hspace{\widthof{Last updated in September 2024}}
-		}}}%
-	}%
-}%
-
-% save the original href command in a new command:
-\let\hrefWithoutArrow\href
-
-% new command for external links:
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 \begin{document}
-	\newcommand{\AND}{\unskip
-		\cleaders\copy\ANDbox\hskip\wd\ANDbox
-		\ignorespaces
-	}
-	\newsavebox\ANDbox
-	\sbox\ANDbox{$|$}
-	
-	\begin{header}
-		\fontsize{25 pt}{25 pt}\selectfont Mustafa Rashid
-		
-		\vspace{5 pt}
-		
-		\normalsize
-		\kern 5.0 pt%
-		\mbox{\hrefWithoutArrow{mailto:me@mustafare.com}{me@mustafare.com}}%
-		\kern 5.0 pt%
-		\AND%
-		\kern 5.0 pt%
-		\mbox{\hrefWithoutArrow{https://linkedin.com/in/mustafarashide}{linkedin}}%
-		\kern 5.0 pt%
-		\AND%
-		\kern 5.0 pt%
-		\mbox{\hrefWithoutArrow{https://github.com/mustafarashide}{github}}%
-		\kern 5.0 pt%
-	  \AND%
-		\kern 5.0 pt%
-		\mbox{\hrefWithoutArrow{https://mustafare.com}{mustafare.com}}%
-	\end{header}
-	
-	\vspace{5 pt - 0.3 cm}
-	
-	\section{Education}
-	
-	
-	\begin{twocolentry}{
-			Aug. 2023 – May 2027
-		}
-		\textbf{Haverford College}, BS in Computer Science\end{twocolentry}
-	
-	\vspace{0.10 cm}
-	\begin{onecolentry}
-		\begin{highlights}
-			\item GPA: 3.6/4.0
-      \item \textbf{Relevant Coursework:} Database \& Information Systems, Software Analysis, Linear Algebra, Discrete Mathematics, Principles of Computing Systems, Data Science, Analysis Of Algorithms, Operating Systems
-		\end{highlights}
-	\end{onecolentry}
-	
-	%\begin{twocolentry}{
-	%		Aug. 2021 – June 2023
-	%	}
-	%	\textbf{African Leadership Academy}, Pre-University Diploma\end{twocolentry}
-	
-	\vspace{0.10 cm}
-	%\begin{onecolentry}
-	%	\begin{highlights}
-	%		\item GPA: 3.7/4.0
-	%		\item \textbf{Coursework:} Entrepreneurial Leadership, A-level Maths, Physics \& Chemistry 
-	%	\end{highlights}
-	%\end{onecolentry}
-	
-	\section{Technologies}
-	\begin{onecolentry}
-		\textbf{Languages:}Python, Java, HTML/CSS, Javascript, Golang, C/C++
-	\end{onecolentry}
-	
-	\vspace{0.2 cm}
-	
-	\begin{onecolentry}
-		\textbf{Technologies:} Django, Git, Docker, Vim, GDB, Valgrind, Linux (OpenBSD, Fedora, Arch)
-	\end{onecolentry}
-	
-	
-	\section{Experience}
-	
-	
-		\begin{twocolentry}{
-			May 2026 – Current
-		}
-		\textbf{Machine Learning Fairness Research Assistant}, Sorelle Friedler's Machine Learning Lab -- Haverford, PA\end{twocolentry}
-	
-	\vspace{0.10 cm}
-	\begin{onecolentry}
-		\begin{highlights}
-    \item Investigating consumer sentiment using frontier LLMs to assess temporal changes across different providers (e.g. ChatGPT, OpenAI, Antrhopic) in different economic index scores
-    \item Curated and annotated multiple datasets (over 10,000 instances) with an interactive dashboard to view temporal changes in various economic index scores
-		\end{highlights}
-	\end{onecolentry}
-	
-	
-	\vspace{0.2 cm}
-	
 
-	
-	\begin{twocolentry}{
-			May 2024 – Current
-		}
-		\textbf{Software Engineering Intern}, Haverford College -- Haverford, PA\end{twocolentry}
-	
-	\vspace{0.10 cm}
-	\begin{onecolentry}
-		\begin{highlights}
-			\item Maintained digital scholarhip projects through front-end and back-end web development using HTML, CSS, and Python (Django framework) to enhance user experience and site functionality.
-			\item Debugged server-side and CI/CD issues using Docker and Git, resolved permission errors, and updated dependencies to ensure robust site performance and scalability.
-			\item Implemented Sphinx for generating comprehensive project documentation, streamlining the creation and maintenance of technical guides and user manuals for various digital projects.
-			\item Updated software systems to newer versions, resolving installation issues and improving website functionality.
-			\item Enhanced website features to support Spanish translations, fixing issues with missing content.
-		\end{highlights}
-	\end{onecolentry}
-	
-	
-	\vspace{0.2 cm}
-	
-%	\begin{twocolentry}{
-%			Sept. 2023 – May 2024
-%		}
-%		\textbf{Residential Life Office Intern}, Haverford College -- Haverford, PA\end{twocolentry}
-	
-%	\vspace{0.10 cm}
-% 	\begin{onecolentry}
-%		\begin{highlights}
-%			\item Help with day to day administrative tasks and record-keeping
-%			\item Maintain a social media presence and brand
-%			\item Provide support and help students with inquiries
-%		\end{highlights}
-%	\end{onecolentry}
-	
-\begin{twocolentry}{
-		Sept. 2024 –Current
-		}
-		\textbf{Data and Reporting Intern}, Haverford College -- Haverford, PA\end{twocolentry}
-	
-	\vspace{0.10 cm}
- 	\begin{onecolentry}
-		\begin{highlights}
-			\item Maintained and updated database of more than donors and alumni using Raiser's Edge software
-			\item Analyzed and visualized over 16000 emails sent to alumni using python libraries (pandas and scikit) to obtain insights about click and response rates
- 		\item Utilized data cleaning software such as OpenRefine to clean, standardize and transform messy datasets to streamline analysis across different departments
-		\end{highlights}
-	\end{onecolentry}
-		\begin{twocolentry}{
-			Jan. 2024 – May 2024
-		}
-		\textbf {Teaching Assistant @ Computer Science Dept.}, Haverford College -- Haverford, PA\end{twocolentry}
-	
-	\vspace{0.10 cm}
-	\begin{onecolentry}
-		\begin{highlights}
-			\item Assisted with instruction and in-class exercises for introductory computer science courses and Data Science courses
-			\item Monitored progress and collaborated with instructors in department
-		\end{highlights}
-	\end{onecolentry}
-	
-	
-	
-	
-%	\section{Publications}
-	
-	
-	
-	
-%	\begin{samepage}
-%		\begin{twocolentry}{
-%				Jan 2004
-%			}
-%			\textbf{3D Finite Element Analysis of No-Insulation Coils}
-%		\end{twocolentry}
-		
-%		\vspace{0.10 cm}
-		
-%		\begin{onecolentry}
-%		\mbox{Frodo Baggins}, \mbox{\textbf{\textit{John Doe}}}, \mbox{Samwise Gamgee}
-%			
-%			\vspace{0.10 cm}
-%			
-%			\href{https://doi.org/10.1109/TASC.2023.3340648}{10.1109/TASC.2023.3340648}
-%		\end{onecolentry}
-%	\end{samepage}
-	
-	
-	
-	\section{Projects}
-	
-	
-	
-		\begin{twocolentry}{
-			%			\href{https://github.com/sinaatalay/rendercv}{github.com/name/repo}
-		}
-		\textbf{Musajala }\end{twocolentry}
-	
-	\vspace{0.10 cm}
-	\begin{onecolentry}
-		\begin{highlights}
-		\item Built a single-page web application for Arabic speakers to play Musajala, an Arabic poetry rhyming game, where users respond to a computer-generated verse with their own rhyming verse.
-		\item Sourced authentic Arabic poetry verses from aldiwan.net, creating a rich, culturally relevant experience for players.
-		\end{highlights}
-	\end{onecolentry}
-		\vspace{0.2 cm}
-	\begin{twocolentry}{
-		%	\href{https://github.com/sinaatalay/rendercv}{github.com/name/repo}
-		}
-		
-		\textbf{Language Server Protocol for a RISC assembly language}\end{twocolentry}
-	\vspace{0.10 cm}
-	\begin{onecolentry}
-		\begin{highlights}
-		\item Developed a Language Server Protocol (LSP) in Golang to provide IDE support for RISC assembly, enhancing coding efficiency for students in Haverford's Principles of Computing Systems course.
-		\item Implemented syntax highlighting, auto-completion, definition and syntax look up, and error diagnostics, reducing student debugging time by 30\%.
-		\end{highlights}
-	\end{onecolentry}
+%----------HEADING----------
 
-	
-	
-	\vspace{0.2 cm}
-	
-	
-	
-	
-	
+\begin{center}
+    \textbf{\Huge \scshape Mustafa Rashid} \\ \vspace{1pt}
+    \small \href{mailto:me@mustafare.com}{\underline{me@mustafare.com}} $|$
+    \href{https://linkedin.com/in/mustafarashide}{\underline{linkedin.com/in/mustafarashide}} $|$
+    \href{https://github.com/mustafarashide}{\underline{github.com/mustafarashide}} $|$
+    \href{https://mustafare.com}{\underline{mustafare.com}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Haverford College}{Haverford, PA}
+      {Bachelor of Science in Computer Science}{Aug. 2023 -- May 2027}
+      \resumeItemListStart
+        \resumeItem{GPA: 3.6/4.0}
+        \resumeItem{\textbf{Relevant Coursework:} Database \& Information Systems, Software Analysis, Linear Algebra, Discrete Mathematics, Principles of Computing Systems, Data Science, Analysis of Algorithms, Operating Systems}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Technologies}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, Java, HTML/CSS, JavaScript, Golang, C/C++} \\
+     \textbf{Technologies}{: Django, Git, Docker, Vim, GDB, Valgrind, Linux (OpenBSD, Fedora, Arch)}
+    }}
+ \end{itemize}
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Machine Learning Fairness Research Assistant}{May 2026 -- Present}
+      {Sorelle Friedler's Machine Learning Lab}{Haverford, PA}
+      \resumeItemListStart
+        \resumeItem{Investigating consumer sentiment using frontier LLMs to assess temporal changes across different providers (e.g. ChatGPT, OpenAI, Anthropic) in different economic index scores}
+        \resumeItem{Curated and annotated multiple datasets (over 10,000 instances) with an interactive dashboard to view temporal changes in various economic index scores}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software Engineering Intern}{May 2024 -- Present}
+      {Haverford College}{Haverford, PA}
+      \resumeItemListStart
+        \resumeItem{Maintained digital scholarship projects through front-end and back-end web development using HTML, CSS, and Python (Django framework) to enhance user experience and site functionality}
+        \resumeItem{Debugged server-side and CI/CD issues using Docker and Git, resolved permission errors, and updated dependencies to ensure robust site performance and scalability}
+        \resumeItem{Implemented Sphinx for generating comprehensive project documentation, streamlining the creation and maintenance of technical guides and user manuals for various digital projects}
+        \resumeItem{Updated software systems to newer versions, resolving installation issues and improving website functionality}
+        \resumeItem{Enhanced website features to support Spanish translations, fixing issues with missing content}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Data and Reporting Intern}{Sept. 2024 -- Present}
+      {Haverford College}{Haverford, PA}
+      \resumeItemListStart
+        \resumeItem{Maintained and updated database of more than donors and alumni using Raiser's Edge software}
+        \resumeItem{Analyzed and visualized over 16,000 emails sent to alumni using Python libraries (pandas and scikit) to obtain insights about click and response rates}
+        \resumeItem{Utilized data cleaning software such as OpenRefine to clean, standardize and transform messy datasets to streamline analysis across different departments}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Teaching Assistant, Computer Science Dept.}{Jan. 2024 -- May 2024}
+      {Haverford College}{Haverford, PA}
+      \resumeItemListStart
+        \resumeItem{Assisted with instruction and in-class exercises for introductory computer science courses and Data Science courses}
+        \resumeItem{Monitored progress and collaborated with instructors in department}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Musajala}}{}
+          \resumeItemListStart
+            \resumeItem{Built a single-page web application for Arabic speakers to play Musajala, an Arabic poetry rhyming game, where users respond to a computer-generated verse with their own rhyming verse}
+            \resumeItem{Sourced authentic Arabic poetry verses from aldiwan.net, creating a rich, culturally relevant experience for players}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Language Server Protocol for a RISC Assembly Language} $|$ \emph{Golang}}{}
+          \resumeItemListStart
+            \resumeItem{Developed a Language Server Protocol (LSP) in Golang to provide IDE support for RISC assembly, enhancing coding efficiency for students in Haverford's Principles of Computing Systems course}
+            \resumeItem{Implemented syntax highlighting, auto-completion, definition and syntax look up, and error diagnostics, reducing student debugging time by 30\%}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+
+%-------------------------------------------
 \end{document}
