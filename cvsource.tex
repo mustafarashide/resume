@@ -133,8 +133,12 @@
 \section{Technologies}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: Python, Java, HTML/CSS, JavaScript, Golang, C/C++} \\
-     \textbf{Technologies}{: Django, Git, Docker, Vim, GDB, Valgrind, Linux (OpenBSD, Fedora, Arch)}
+              
+
+\textbf{Languages}: Python, Java, Go, C/C++, JavaScript, HTML/CSS, Bash \\
+\textbf{Frameworks \& Libraries}: Django, pandas, scikit-learn \\
+\textbf{Tools \& Systems}: Git, Docker, Linux, Gunicorn, GDB, Valgrind, Sphinx
+
     }}
  \end{itemize}
 
@@ -142,37 +146,33 @@
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {Machine Learning Fairness Research Assistant}{May 2026 -- Present}
-      {Sorelle Friedler's Machine Learning Lab}{Haverford, PA}
-      \resumeItemListStart
-        \resumeItem{Investigating consumer sentiment using frontier LLMs to assess temporal changes across different providers (e.g. ChatGPT, OpenAI, Anthropic) in different economic index scores}
-        \resumeItem{Curated and annotated multiple datasets (over 10,000 instances) with an interactive dashboard to view temporal changes in various economic index scores}
-      \resumeItemListEnd
-
     \resumeSubheading
       {Software Engineering Intern}{May 2024 -- Present}
       {Haverford College}{Haverford, PA}
       \resumeItemListStart
-        \resumeItem{Maintained digital scholarship projects through front-end and back-end web development using HTML, CSS, and Python (Django framework) to enhance user experience and site functionality}
-        \resumeItem{Debugged server-side and CI/CD issues using Docker and Git, resolved permission errors, and updated dependencies to ensure robust site performance and scalability}
-        \resumeItem{Implemented Sphinx for generating comprehensive project documentation, streamlining the creation and maintenance of technical guides and user manuals for various digital projects}
-        \resumeItem{Updated software systems to newer versions, resolving installation issues and improving website functionality}
-        \resumeItem{Enhanced website features to support Spanish translations, fixing issues with missing content}
+      \resumeItem{Maintained Ticha, a Django-based digital humanities platform for Colonial Zapotec texts, developing front-end and back-end features using Python, HTML, and CSS}
+      \resumeItem{Modernized Ticha's development environment by migrating from Debian Stretch to Bullseye and upgrading Django from 2.0.5 to 3.2.9, resolving dependency incompatibilities and restoring local builds}
+      \resumeItem{Resolved a longstanding audio dictionary failure by tracing legacy code and deployment history, identifying a Gunicorn worker timeout caused by increasing database processing times, and restoring audio functionality}
+      \resumeItem{Spearheaded a collaborative documentation initiative using Sphinx, documenting Docker environments, server configurations, and development workflows to improve intern onboarding and knowledge transfer}
       \resumeItemListEnd
-
     \resumeSubheading
-      {Data and Reporting Intern}{Sept. 2024 -- Present}
+      {Machine Learning Fairness Research Assistant}{May 2026 -- Present}
       {Haverford College}{Haverford, PA}
       \resumeItemListStart
-        \resumeItem{Maintained and updated database of more than donors and alumni using Raiser's Edge software}
-        \resumeItem{Analyzed and visualized over 16,000 emails sent to alumni using Python libraries (pandas and scikit) to obtain insights about click and response rates}
-        \resumeItem{Utilized data cleaning software such as OpenRefine to clean, standardize and transform messy datasets to streamline analysis across different departments}
+      \resumeItem{Investigated temporal changes in economic sentiment across LLM providers, including OpenAI, Anthropic, DeepSeek, and Grok, by comparing model-generated economic index scores}
+      \resumeItem{Curated and annotated over 10,000 data instances and developed an interactive dashboard to visualize changes in economic sentiment over time}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Data Scientist Intern}{Sept. 2024 -- Present}
+      {Haverford College}{Haverford, PA}
+      \resumeItemListStart
+      \resumeItem{Analyzed and visualized engagement metrics from over 16,000 alumni emails using Python and pandas, examining click-through and response rates}
+      \resumeItem{Maintained a Raiser's Edge database containing over 15,000 donor and alumni records, supporting institutional data management}
+      \resumeItem{Cleaned, standardized, and transformed institutional datasets using OpenRefine to support analysis across departments}
       \resumeItemListEnd
 
     \resumeSubheading
-      {Teaching Assistant, Computer Science Dept.}{Jan. 2024 -- May 2024}
+  {Computer Science Teaching Assistant}{Jan. 2024 -- Present}
       {Haverford College}{Haverford, PA}
       \resumeItemListStart
         \resumeItem{Assisted with instruction and in-class exercises for introductory computer science courses and Data Science courses}
@@ -185,19 +185,21 @@
 %-----------PROJECTS-----------
 \section{Projects}
     \resumeSubHeadingListStart
+    \resumeProjectHeading
+          {\textbf{Language Server Protocol for a RISC Assembly Language} $|$ \emph{Golang}}{}
+          \resumeItemListStart
+        \resumeItem{Developed a language server in Go for a custom RISC assembly language, implementing Microsoft's Language Server Protocol (LSP) over JSON-RPC 2.0 to enable standardized communication with IDE clients}
+        \resumeItem{Implemented language-aware IDE features including syntax highlighting, autocompletion, go-to-definition, symbol lookup, and real-time error diagnostics to support assembly programming}
+
+          \resumeItemListEnd
+ 
       \resumeProjectHeading
           {\textbf{Musajala}}{}
           \resumeItemListStart
             \resumeItem{Built a single-page web application for Arabic speakers to play Musajala, an Arabic poetry rhyming game, where users respond to a computer-generated verse with their own rhyming verse}
             \resumeItem{Sourced authentic Arabic poetry verses from aldiwan.net, creating a rich, culturally relevant experience for players}
           \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Language Server Protocol for a RISC Assembly Language} $|$ \emph{Golang}}{}
-          \resumeItemListStart
-            \resumeItem{Developed a Language Server Protocol (LSP) in Golang to provide IDE support for RISC assembly, enhancing coding efficiency for students in Haverford's Principles of Computing Systems course}
-            \resumeItem{Implemented syntax highlighting, auto-completion, definition and syntax look up, and error diagnostics, reducing student debugging time by 30\%}
-          \resumeItemListEnd
-    \resumeSubHeadingListEnd
+   \resumeSubHeadingListEnd
 
 
 %-------------------------------------------
